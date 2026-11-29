@@ -5,8 +5,9 @@ import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import Facilities from "./pages/Facilities";
+// import Facilities from "./pages/Facilities";
 import Contact from "./pages/Contact";
+import ScrollToTop from "./components/ScrollToTop";
 
 function NotFound() {
   return (
@@ -19,17 +20,22 @@ function NotFound() {
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/facilities" element={<Facilities />} />
-        <Route path="/contact" element={<Contact />} />
-      </Route>
+    <>
+      {/* Must be outside Routes */}
+      <ScrollToTop />
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          {/* <Route path="/facilities" element={<Facilities />} /> */}
+          <Route path="/contact" element={<Contact />} />
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 
