@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { footerNavigation } from "../../data/navigation";
 
@@ -9,28 +10,23 @@ export default function Footer() {
       <div className="container footer-container">
         <div className="footer-brand">
           <h2>Hi-Fi Diagnostic</h2>
-          <p>Professional blood testing and pathology laboratory services.</p>
+          <p>
+            Professional blood testing and pathology laboratory services.
+          </p>
         </div>
 
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer navigation">
           <h3>Quick Links</h3>
           {footerNavigation.map((item) => (
             <Link key={item.path} to={item.path}>
               {item.label}
             </Link>
           ))}
-        </div>
-
-        <div className="footer-topics">
-          <h3>Contact</h3>
-          <Link to="/contact">Contact information</Link>
-          <Link to="/contact">Request an appointment</Link>
-        </div>
+        </nav>
 
         <div className="footer-bottom">
           <p>
-            © {currentYear} Hi-Fi Diagnostic. All rights
-            reserved.
+            © {currentYear} Hi-Fi Diagnostic. All rights reserved.
           </p>
         </div>
       </div>

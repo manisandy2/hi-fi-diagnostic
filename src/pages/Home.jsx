@@ -1,24 +1,19 @@
-
 import {
   ArrowRight,
   ArrowUpRight,
+  ArrowUp,
   Microscope,
   ShieldCheck,
-  Clock3,
   HeartPulse,
-  FlaskConical,
   TestTube2,
   Activity,
-  Building2,
   ClipboardCheck,
-  Phone,
   CheckCircle2,
-  MoveRight,
 } from "lucide-react";
 
 import { PAGE_META } from "../data/pageMeta";
 import ScrollVideoExperience from "../components/scroll/ScrollVideoExperience";
-
+import SEO from "../components/SEO";
 import "../styles/home.css";
 
 const meta = PAGE_META.home;
@@ -72,8 +67,7 @@ const features = [
   {
     icon: HeartPulse,
     title: "Patient Focus",
-    description:
-      "Convenient communication and enquiry options for patients.",
+    description: "Convenient communication and enquiry options for patients.",
   },
 ];
 
@@ -94,7 +88,7 @@ const facilities = [
     title: "Laboratory Equipment",
     description: "Modern laboratory equipment and workspaces.",
     image:
-      "https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=900&q=85",
+      "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=85",
   },
 ];
 
@@ -102,6 +96,14 @@ export default function Home() {
   return (
     <main className="home-page">
       {/* 01. Interactive blood collection experience */}
+      <SEO
+        title={meta.title}
+        description={meta.description}
+        canonical={meta.canonical}
+        ogImage={meta.ogImage}
+        ogTitle={meta.ogTitle}
+        ogDescription={meta.ogDescription}
+      />
       <ScrollVideoExperience />
 
       {/* 02. Company introduction */}
@@ -120,9 +122,9 @@ export default function Home() {
               </h2>
 
               <p>
-                Hi-Fi Diagnostic is focused on providing professional
-                diagnostic laboratory services through organized processes,
-                modern facilities and patient-focused communication.
+                Hi-Fi Diagnostic is focused on providing professional diagnostic
+                laboratory services through organized processes, modern
+                facilities and patient-focused communication.
               </p>
 
               <a href="/about" className="home-link">
@@ -153,20 +155,14 @@ export default function Home() {
       </section>
 
       {/* 03. Services */}
-      <section
-        className="home-services section"
-        id="services-overview"
-      >
+      <section className="home-services section" id="services-overview">
         <div className="container">
           <div className="home-section-heading">
             <div>
-              <span className="home-eyebrow">
-                WHAT WE OFFER
-              </span>
+              <span className="home-eyebrow">WHAT WE OFFER</span>
               <h2>Our Diagnostic Services</h2>
               <p>
-                Explore our laboratory services and diagnostic testing
-                options.
+                Explore our laboratory services and diagnostic testing options.
               </p>
             </div>
 
@@ -193,7 +189,10 @@ export default function Home() {
 
                   <p>{service.description}</p>
 
-                  <a href={service.link} aria-label={`Explore ${service.title}`}>
+                  <a
+                    href={service.link}
+                    aria-label={`Explore ${service.title}`}
+                  >
                     Explore service
                     <ArrowUpRight size={17} />
                   </a>
@@ -208,9 +207,7 @@ export default function Home() {
       <section className="home-why section" id="why-choose">
         <div className="container">
           <div className="home-why-heading">
-            <span className="home-eyebrow">
-              THE HI-FI APPROACH
-            </span>
+            <span className="home-eyebrow">THE HI-FI APPROACH</span>
 
             <h2>
               A thoughtful approach to
@@ -233,9 +230,7 @@ export default function Home() {
                     <Icon size={25} />
                   </div>
 
-                  <span className="home-feature-number">
-                    0{index + 1}
-                  </span>
+                  <span className="home-feature-number">0{index + 1}</span>
 
                   <h3>{feature.title}</h3>
                   <p>{feature.description}</p>
@@ -247,22 +242,17 @@ export default function Home() {
       </section>
 
       {/* 05. Facilities */}
-      <section
-        className="home-facilities section"
-        id="facilities-preview"
-      >
+      <section className="home-facilities section" id="facilities-preview">
         <div className="container">
           <div className="home-section-heading">
             <div>
-              <span className="home-eyebrow">
-                OUR ENVIRONMENT
-              </span>
+              <span className="home-eyebrow">OUR ENVIRONMENT</span>
 
               <h2>Explore Our Facilities</h2>
 
               <p>
-                Discover the environment and spaces supporting our
-                laboratory processes.
+                Discover the environment and spaces supporting our laboratory
+                processes.
               </p>
             </div>
 
@@ -274,10 +264,7 @@ export default function Home() {
 
           <div className="home-facility-grid">
             {facilities.map((facility, index) => (
-              <article
-                className="home-facility-card"
-                key={facility.title}
-              >
+              <article className="home-facility-card" key={facility.title}>
                 <div className="home-facility-image">
                   <img
                     src={facility.image}
@@ -307,9 +294,7 @@ export default function Home() {
         <div className="container">
           <div className="home-cta-content">
             <div>
-              <span className="home-cta-eyebrow">
-                WE ARE HERE TO HELP
-              </span>
+              <span className="home-cta-eyebrow">WE ARE HERE TO HELP</span>
 
               <h2>
                 Your next step towards
@@ -318,8 +303,8 @@ export default function Home() {
               </h2>
 
               <p>
-                Have questions about our diagnostic services?
-                Contact our team for assistance and appointment enquiries.
+                Have questions about our diagnostic services? Contact our team
+                for assistance and appointment enquiries.
               </p>
             </div>
 
@@ -337,6 +322,20 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* 07. Scroll to top */}
+      <button
+        type="button"
+        className="scroll-to-top"
+        aria-label="Scroll to top"
+        onClick={() => {
+          document.querySelector(".home-page")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+      >
+        <ArrowUp size={22} />
+      </button>
     </main>
   );
 }

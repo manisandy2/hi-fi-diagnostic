@@ -214,22 +214,7 @@
     bottom: 25px;
   }
 
-  .scroll-video-track {
-  position: relative;
-  height: 500vh;
-  width: 100%;
-  background: #06182c;
-}
-}
 
-/* Keep video, overlay and interface in a predictable layer order */
-/* .scroll-video-element {
-  z-index: 0;
-} */
-
-/* .scroll-video-overlay {
-  z-index: 1;
-} */
 
 .scroll-video-header,
 .scroll-video-content,
@@ -386,8 +371,8 @@
 /* Mobile-specific optimization */
 @media (max-width: 768px) {
   .scroll-video-track {
-    height: 400vh;
-    min-height: 400vh;
+    height: 500vh;
+    min-height: 500vh;
   }
 
   .scroll-video-sticky {

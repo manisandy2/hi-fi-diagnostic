@@ -1,46 +1,67 @@
-/**
- * Editable business information placeholders.
- *
- * Actual business information is not available yet. These values are clearly
- * marked placeholders — replace them with verified business details before launch.
- * Pending items are recorded in PROJECT_STATUS.md ("Known issues").
- */
-export const BUSINESS_INFO = {
-  /** Company name — verified by user/business. */
-  companyName: "Hi-Fi Diagnostic",
 
-  /** Business category — verified by user/business. */
-  businessCategory: "Blood testing and pathology laboratory",
+/**
+ * Hi-Fi Diagnostic — Business Configuration
+ *
+ * Values are loaded from the root .env file.
+ * All VITE_ variables are publicly exposed in the browser.
+ */
+
+const env = import.meta.env;
+
+const isDemo = env.VITE_SITE_DEMO === "true";
+
+const siteUrl = (
+  env.VITE_SITE_URL || "https://hi-fi-diagnostic.example"
+).replace(/\/+$/, "");
+
+export const BUSINESS_INFO = {
+  companyName: env.VITE_SITE_NAME || "Hi-Fi Diagnostic",
+
+  businessCategory:
+    env.VITE_BUSINESS_CATEGORY ||
+    "Blood Testing and Pathology Laboratory",
+
+  isDemo,
 
   address: {
-    label: "Laboratory address",
-    value: "TBD — awaiting verified laboratory address",
+    label: "Laboratory Address",
+    value:
+      env.VITE_BUSINESS_ADDRESS ||
+      "Address awaiting confirmation",
+    verified: false,
+    mapUrl: env.VITE_GOOGLE_MAPS_EMBED_URL || "",
   },
 
   phone: {
-    label: "Laboratory phone number",
-    value: "TBD — awaiting verified laboratory phone number",
+    label: "Phone Number",
+    value: env.VITE_BUSINESS_PHONE || "Phone number awaiting confirmation",
+    verified: false,
+    dialValue: "",
   },
 
   email: {
-    label: "Laboratory email address",
-    value: "TBD — awaiting verified laboratory email address",
+    label: "Email Address",
+    value: env.VITE_BUSINESS_EMAIL || "Email awaiting confirmation",
+    verified: false,
+    mailto: "",
   },
 
   hours: {
-    label: "Working hours",
-    value: "TBD — awaiting verified office hours",
+    label: "Working Hours",
+    value: env.VITE_BUSINESS_HOURS || "Working hours awaiting confirmation",
+    verified: false,
   },
 
-  /** Canonical URL placeholders — replace with the real production domain. */
   canonical: {
     label: "Canonical URL",
-    value: "https://hi-fi-diagnostic.example/",
+    value: `${siteUrl}/`,
   },
 
-  /** Note shown under contact forms — explains the local submission status. */
-  contactNote:
-    "Enquiry form submission is client-side only — no backend or email service is configured yet. Contact details will be provided once confirmed with the laboratory.",
+  contactNote: isDemo
+    ? "DEMO WEBSITE: All contact details and laboratory information are fictional. Enquiry and appointment forms are frontend demonstrations and do not send or store submissions."
+    : "Please contact the laboratory using its verified contact information.",
+
+  isContactInformationVerified: false,
 };
 
 export default BUSINESS_INFO;

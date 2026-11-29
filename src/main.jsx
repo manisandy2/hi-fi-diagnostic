@@ -4,6 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App.jsx";
 import "./index.css";
+
+import "./styles/contact.css";
 import "./styles/variables.css";
 import "./styles/global.css";
 import "./styles/layout.css";

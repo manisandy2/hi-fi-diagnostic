@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone,Stethoscope } from "lucide-react";
 
 import ContactForm from "../forms/ContactForm";
 import SEO from "../components/SEO";
@@ -15,18 +15,27 @@ export default function Contact() {
         description={meta.description}
         canonical={meta.canonical}
         ogImage={meta.ogImage}
+        ogTitle={meta.ogTitle}
+        ogDescription={meta.ogDescription}
       />
 
       {/* 1. Contact hero */}
-      <section className="hero contact-hero" id="contact-hero">
-        <div className="container hero-grid">
-          <div className="hero-content">
-            <span className="hero-eyebrow">Contact</span>
-            <h1>Contact Hi-Fi Diagnostic</h1>
-            <p className="hero-subtitle">
-              Get in touch with our laboratory team. The enquiry form and
-              appointment requests are available below.
-            </p>
+      <section className="contact-hero">
+        <div className="container contact-hero-content">
+          <span className="section-eyebrow">CONTACT</span>
+
+          <div className="contact-hero-layout">
+            <div className="contact-hero-text">
+              <h1>We're here to help you.</h1>
+              <p>
+                Get in touch with our laboratory team for general enquiries and
+                appointment requests.
+              </p>
+            </div>
+
+            <div className="contact-hero-icon" aria-hidden="true">
+              <Stethoscope size={56} strokeWidth={1.5} />
+            </div>
           </div>
         </div>
       </section>
@@ -44,37 +53,60 @@ export default function Contact() {
           </div>
 
           <div className="contact-info-grid">
-            <article className="contact-info-card">
-              <Mail size={22} color="#0756a4" aria-hidden />
-              <div>
-                <h3>Email</h3>
-                <p>{BUSINESS_INFO.email.value}</p>
-              </div>
-            </article>
+            {[
+              {
+                key: "email",
+                icon: Mail,
+                info: BUSINESS_INFO.email,
+                href: BUSINESS_INFO.email.verified
+                  ? `mailto:${BUSINESS_INFO.email.mailto}`
+                  : null,
+              },
+              {
+                key: "phone",
+                icon: Phone,
+                info: BUSINESS_INFO.phone,
+                href: BUSINESS_INFO.phone.verified
+                  ? `tel:${BUSINESS_INFO.phone.dialValue}`
+                  : null,
+              },
+              {
+                key: "address",
+                icon: MapPin,
+                info: BUSINESS_INFO.address,
+                href: BUSINESS_INFO.address.verified
+                  ? BUSINESS_INFO.address.mapUrl
+                  : null,
+              },
+              {
+                key: "hours",
+                icon: Clock,
+                info: BUSINESS_INFO.hours,
+                href: null,
+              },
+            ].map(({ key, icon: Icon, info, href }) => (
+              <article className="contact-info-card" key={key}>
+                <Icon size={22} color="#0756a4" aria-hidden />
 
-            <article className="contact-info-card">
-              <Phone size={22} color="#0756a4" aria-hidden />
-              <div>
-                <h3>Phone</h3>
-                <p>{BUSINESS_INFO.phone.value}</p>
-              </div>
-            </article>
+                <div>
+                  <h3>{info.label}</h3>
 
-            <article className="contact-info-card">
-              <MapPin size={22} color="#0756a4" aria-hidden />
-              <div>
-                <h3>Address</h3>
-                <p>{BUSINESS_INFO.address.value}</p>
-              </div>
-            </article>
-
-            <article className="contact-info-card">
-              <Clock size={22} color="#0756a4" aria-hidden />
-              <div>
-                <h3>Working hours</h3>
-                <p>{BUSINESS_INFO.hours.value}</p>
-              </div>
-            </article>
+                  {href ? (
+                    <a
+                      href={href}
+                      target={key === "address" ? "_blank" : undefined}
+                      rel={
+                        key === "address" ? "noopener noreferrer" : undefined
+                      }
+                    >
+                      {info.value}
+                    </a>
+                  ) : (
+                    <p>{info.value}</p>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -107,13 +139,42 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* 5. Map placeholder */}
-      <section className="section" id="map-placeholder">
+      {/* 5. Laboratory Location */}
+      <section className="section" id="laboratory-location">
         <div className="container">
+          <div className="section-head">
+            <span className="section-eyebrow">Our Location</span>
+            <h2>Find Our Laboratory</h2>
+            <p className="section-subtitle">
+              Find directions and location information for Hi-Fi Diagnostic.
+            </p>
+          </div>
+
           <div className="map-placeholder">
-            <MapPin size={36} color="#0756a4" aria-hidden />
-            <h3>Location map</h3>
-            <p>Map placeholder — location details coming soon.</p>
+            {(BUSINESS_INFO.address.verified || BUSINESS_INFO.isDemo) &&
+            BUSINESS_INFO.address.mapUrl ? (
+              <iframe
+                title="Hi-Fi Diagnostic laboratory location"
+                src={BUSINESS_INFO.address.mapUrl}
+                width="100%"
+                height="400"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                style={{ border: 0 }}
+                allowFullScreen
+              />
+            ) : (
+              <div className="map-placeholder-content">
+                <MapPin size={36} color="#0756a4" aria-hidden />
+
+                <h3>Laboratory Location</h3>
+
+                <p>
+                  Our laboratory address and location map will be available
+                  soon.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

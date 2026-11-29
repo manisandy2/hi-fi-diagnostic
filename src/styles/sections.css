@@ -1352,3 +1352,50 @@
 .value-image-card:hover .value-card-link span {
   transform: translateX(5px);
 }
+/* =========================================
+   CONTACT PAGE — LABORATORY LOCATION
+========================================= */
+
+.map-placeholder {
+  width: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #e2eaf2);
+  border-radius: 18px;
+  background: #f5f9fd;
+}
+
+.map-placeholder iframe {
+  display: block;
+  width: 100%;
+  min-height: 400px;
+  border: 0;
+}
+
+.map-placeholder-content {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.map-placeholder-content h3 {
+  margin: 0;
+}
+
+.map-placeholder-content p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .map-placeholder iframe {
+    min-height: 320px;
+  }
+}
