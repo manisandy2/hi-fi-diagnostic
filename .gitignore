@@ -67,4 +67,12 @@ test-results/
 # Local Docker overrides
 docker-compose.override.yaml
 compose.override.yaml
-EOF
+
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Keep example configuration in Git
+!.env.example

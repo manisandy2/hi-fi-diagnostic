@@ -1,47 +1,84 @@
+
 import { useRef, useState } from "react";
 
 import { BUSINESS_INFO } from "../data/businessInfo";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^[+]?[\d\s()-]{7,20}$/;
 
-const GENERAL_SUCCESS =
-  "Thank you — your enquiry has been submitted for review. Contact details will be provided once confirmed with the laboratory.";
-const APPOINTMENT_SUCCESS =
-  "Thank you — your appointment request has been submitted for review. Contact details will be provided once confirmed with the laboratory.";
+const SUCCESS_MESSAGES = {
+  general:
+    "Thank you! Your enquiry has been received locally. Please note that no email or backend submission is configured yet.",
+  appointment:
+    "Thank you! Your appointment request has been recorded locally. Please note that no booking or backend submission is configured yet.",
+};
 
-/**
- * ContactForm — validated, client-side enquiry form (general enquiry and
- * appointment request variants). Shows clear submission status. No backend
- * or email service is configured — the form validates locally and shows a
- * local success status.
- */
 export default function ContactForm({ variant = "general" }) {
+  const isAppointment = variant === "appointment";
+
   const [values, setValues] = useState({
     name: "",
     email: "",
     phone: "",
     message: "",
+    appointmentDate: "",
+    appointmentTime: "",
   });
+
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [status, setStatus] = useState("idle");
+
   const fieldRefs = useRef({});
 
-  const setValue =
-    (key) =>
-    (event) =>
-      setValues((previous) => ({ ...previous, [key]: event.target.value }));
+  const formId = isAppointment
+    ? "appointment-contact"
+    : "general-contact";
+
+  const setValue = (key) => (event) => {
+    setValues((previous) => ({
+      ...previous,
+      [key]: event.target.value,
+    }));
+
+    setErrors((previous) => ({
+      ...previous,
+      [key]: "",
+    }));
+
+    if (status !== "idle") {
+      setStatus("idle");
+    }
+  };
 
   const validate = () => {
     const next = {};
-    if (!values.name.trim()) next.name = "Please enter your full name.";
+
+    if (!values.name.trim()) {
+      next.name = "Please enter your full name.";
+    }
+
     if (!values.email.trim()) {
       next.email = "Please enter your email address.";
     } else if (!EMAIL_REGEX.test(values.email.trim())) {
       next.email = "Please enter a valid email address.";
     }
-    if (variant === "general" && !values.message.trim()) {
+
+    if (values.phone.trim() && !PHONE_REGEX.test(values.phone.trim())) {
+      next.phone = "Please enter a valid phone number.";
+    }
+
+    if (isAppointment && !values.appointmentDate) {
+      next.appointmentDate = "Please select a preferred date.";
+    }
+
+    if (isAppointment && !values.appointmentTime) {
+      next.appointmentTime = "Please select a preferred time.";
+    }
+
+    if (!isAppointment && !values.message.trim()) {
       next.message = "Please describe your enquiry.";
     }
+
     return next;
   };
 
@@ -49,145 +86,227 @@ export default function ContactForm({ variant = "general" }) {
     event.preventDefault();
 
     const next = validate();
+
     setErrors(next);
+
     if (Object.keys(next).length > 0) {
       setStatus("error");
-      const firstKey = Object.keys(next)[0];
-      fieldRefs.current[firstKey]?.focus?.();
+
+      const firstError = Object.keys(next)[0];
+
+      fieldRefs.current[firstError]?.focus();
+
       return;
     }
 
     setStatus("submitting");
-    // Client-side submission — a real backend would be wired here later.
-    await new Promise((resolve) => setTimeout(resolve, 800));
+
+    // Replace this section with your backend API integration.
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     setStatus("success");
   };
 
-  const statusMessage =
-    status === "submitting"
-      ? "Submitting — please wait."
-      : status === "success"
-        ? variant === "general"
-          ? GENERAL_SUCCESS
-          : APPOINTMENT_SUCCESS
-        : status === "error"
-          ? Object.keys(errors).length === 1
-            ? "Please check the form fields — 1 field needs attention."
-            : `Please check the form fields — ${Object.keys(errors).length} fields need attention.`
-          : "";
+  const renderError = (field) =>
+    errors[field] ? (
+      <p className="form-error" id={`${formId}-${field}-error`}>
+        {errors[field]}
+      </p>
+    ) : null;
+
+  const inputProps = (field) => ({
+    ref: (element) => {
+      fieldRefs.current[field] = element;
+    },
+    "aria-invalid": Boolean(errors[field]),
+    "aria-describedby": errors[field]
+      ? `${formId}-${field}-error`
+      : undefined,
+  });
 
   return (
     <form
       className="contact-form-card"
       noValidate
       onSubmit={handleSubmit}
-      aria-label={
-        variant === "general" ? "General enquiry form" : "Appointment form"
-      }
+      aria-labelledby={`${formId}-heading`}
     >
-      <h3 id="contact-form-heading">
-        {variant === "general" ? "Enquiry form" : "Appointment enquiry"}
+      <h3 id={`${formId}-heading`}>
+        {isAppointment ? "Appointment Request" : "Send Us an Enquiry"}
       </h3>
 
       <div className="contact-form">
         <div className="form-row">
-          <label htmlFor="cf-name">Full name *</label>
+          <label htmlFor={`${formId}-name`}>
+            Full Name <span aria-hidden="true">*</span>
+          </label>
+
           <input
-            id="cf-name"
+            {...inputProps("name")}
+            id={`${formId}-name`}
             name="name"
+            type="text"
+            autoComplete="name"
             className="form-input"
-            ref={(el) => (fieldRefs.current.name = el)}
             value={values.name}
             onChange={setValue("name")}
             required
           />
-          {errors.name && (
-            <p className="form-error" role="alert">
-              {errors.name}
-            </p>
-          )}
+
+          {renderError("name")}
         </div>
 
         <div className="form-row">
-          <label htmlFor="cf-email">Email address *</label>
+          <label htmlFor={`${formId}-email`}>
+            Email Address <span aria-hidden="true">*</span>
+          </label>
+
           <input
-            id="cf-email"
+            {...inputProps("email")}
+            id={`${formId}-email`}
             name="email"
-            className="form-input"
-            ref={(el) => (fieldRefs.current.email = el)}
             type="email"
+            autoComplete="email"
+            className="form-input"
             value={values.email}
             onChange={setValue("email")}
             required
           />
-          {errors.email && (
-            <p className="form-error" role="alert">
-              {errors.email}
-            </p>
-          )}
+
+          {renderError("email")}
         </div>
 
         <div className="form-row">
-          <label htmlFor="cf-phone">Phone number (optional)</label>
+          <label htmlFor={`${formId}-phone`}>
+            Phone Number
+          </label>
+
           <input
-            id="cf-phone"
+            {...inputProps("phone")}
+            id={`${formId}-phone`}
             name="phone"
-            className="form-input"
-            ref={(el) => (fieldRefs.current.phone = el)}
             type="tel"
+            autoComplete="tel"
+            className="form-input"
             value={values.phone}
             onChange={setValue("phone")}
           />
+
+          {renderError("phone")}
         </div>
 
-        {variant === "general" && (
+        {isAppointment ? (
+          <>
+            <div className="form-row">
+              <label htmlFor={`${formId}-date`}>
+                Preferred Date <span aria-hidden="true">*</span>
+              </label>
+
+              <input
+                {...inputProps("appointmentDate")}
+                id={`${formId}-date`}
+                name="appointmentDate"
+                type="date"
+                min={new Date().toLocaleDateString("en-CA")}
+                className="form-input"
+                value={values.appointmentDate}
+                onChange={setValue("appointmentDate")}
+                required
+              />
+
+              {renderError("appointmentDate")}
+            </div>
+
+            <div className="form-row">
+              <label htmlFor={`${formId}-time`}>
+                Preferred Time <span aria-hidden="true">*</span>
+              </label>
+
+              <select
+                {...inputProps("appointmentTime")}
+                id={`${formId}-time`}
+                name="appointmentTime"
+                className="form-select"
+                value={values.appointmentTime}
+                onChange={setValue("appointmentTime")}
+                required
+              >
+                <option value="">Select preferred time</option>
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+                <option value="Evening">Evening</option>
+              </select>
+
+              {renderError("appointmentTime")}
+            </div>
+
+            <div className="form-row">
+              <label htmlFor={`${formId}-message`}>
+                Additional Information (Optional)
+              </label>
+
+              <textarea
+                id={`${formId}-message`}
+                name="message"
+                className="form-textarea"
+                rows={4}
+                value={values.message}
+                onChange={setValue("message")}
+              />
+            </div>
+          </>
+        ) : (
           <div className="form-row">
-            <label htmlFor="cf-message">Describe your enquiry *</label>
+            <label htmlFor={`${formId}-message`}>
+              Your Enquiry <span aria-hidden="true">*</span>
+            </label>
+
             <textarea
-              id="cf-message"
+              {...inputProps("message")}
+              id={`${formId}-message`}
               name="message"
               className="form-textarea"
-              ref={(el) => (fieldRefs.current.message = el)}
               rows={5}
               value={values.message}
               onChange={setValue("message")}
               required
             />
-            {errors.message && (
-              <p className="form-error" role="alert">
-                {errors.message}
-              </p>
-            )}
+
+            {renderError("message")}
           </div>
         )}
 
-        <div className="form-row">
-          <label htmlFor="cf-enquiry-type">Enquiry type</label>
-          <select
-            id="cf-enquiry-type"
-            className="form-select"
-            value={variant}
-            disabled
-          >
-            <option value="general">General enquiry</option>
-            <option value="appointment">Appointment request</option>
-          </select>
-        </div>
-
         <div className="form-actions">
-          <button type="submit" className="btn btn-primary">
-            {variant === "general" ? "Submit Enquiry" : "Request Appointment"}
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={status === "submitting"}
+          >
+            {status === "submitting"
+              ? "Submitting..."
+              : isAppointment
+                ? "Request Appointment"
+                : "Submit Enquiry"}
           </button>
         </div>
 
         <p
           className={`form-status form-status--${status}`}
+          role="status"
           aria-live="polite"
         >
-          {statusMessage}
+          {status === "success"
+            ? SUCCESS_MESSAGES[variant]
+            : status === "submitting"
+              ? "Please wait..."
+              : status === "error"
+                ? "Please correct the highlighted fields."
+                : ""}
         </p>
 
-        <p className="contact-note">{BUSINESS_INFO.contactNote}</p>
+        <p className="contact-note">
+          {BUSINESS_INFO.contactNote}
+        </p>
       </div>
     </form>
   );

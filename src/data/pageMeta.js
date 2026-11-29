@@ -1,45 +1,72 @@
-/** SEO meta data per page. Canonical URLs are placeholders — replace with the real domain before launch. */
+
+/**
+ * Hi-Fi Diagnostic — SEO Metadata
+ *
+ * Centralized SEO metadata for all website pages.
+ * Update VITE_SITE_URL before production deployment.
+ */
+
 import { BUSINESS_INFO } from "./businessInfo";
 
-const canonical = (path) => {
-  const base = BUSINESS_INFO.canonical.value.replace(/\/+$/, "");
-  return `${base}${path}`;
-};
+const baseUrl = BUSINESS_INFO.canonical.value.replace(/\/+$/, "");
+
+const canonical = (path) => `${baseUrl}${path}`;
+
+const absoluteImage = (image) => `${baseUrl}${image}`;
+
+const createMeta = ({
+  title,
+  description,
+  path,
+  image,
+}) => ({
+  title,
+  description,
+  canonical: canonical(path),
+  ogImage: absoluteImage(image),
+  ogTitle: title,
+  ogDescription: description,
+  ogType: "website",
+});
 
 export const PAGE_META = {
-  home: {
-    title: "Home — Hi-Fi Diagnostic",
+  home: createMeta({
+    title: "Hi-Fi Diagnostic | Diagnostic Laboratory Website",
     description:
-      "Hi-Fi Diagnostic — blood testing and pathology laboratory website with an interactive 3D educational blood collection workflow. Premium medical services with online enquiry and appointment options.",
-    canonical: canonical("/"),
-    ogImage: "/images/og/home.svg",
-  },
-  about: {
-    title: "About Us — Hi-Fi Diagnostic",
+      "Explore the Hi-Fi Diagnostic website, including information about the laboratory, diagnostic service categories, facilities and contact options.",
+    path: "/",
+    image: "/images/og/home.svg",
+  }),
+
+  about: createMeta({
+    title: "About Us | Hi-Fi Diagnostic",
     description:
-      "About Hi-Fi Diagnostic — learn more about our laboratory, mission and vision, values and laboratory approach. Placeholder content — confirm with laboratory.",
-    canonical: canonical("/about"),
-    ogImage: "/images/og/about.svg",
-  },
-  services: {
-    title: "Services — Hi-Fi Diagnostic",
+      "Learn about Hi-Fi Diagnostic, its mission, vision, values and approach to diagnostic laboratory services.",
+    path: "/about",
+    image: "/images/og/about.svg",
+  }),
+
+  services: createMeta({
+    title: "Diagnostic Services | Hi-Fi Diagnostic",
     description:
-      "Diagnostic services — laboratory testing categories and service enquiries for Hi-Fi Diagnostic. Placeholders pending laboratory confirmation.",
-    canonical: canonical("/services"),
-    ogImage: "/images/og/services.svg",
-  },
-  facilities: {
-    title: "Facilities — Hi-Fi Diagnostic",
+      "Explore the diagnostic service categories presented on the Hi-Fi Diagnostic website and find information about service enquiries.",
+    path: "/services",
+    image: "/images/og/services.svg",
+  }),
+
+  facilities: createMeta({
+    title: "Laboratory Facilities | Hi-Fi Diagnostic",
     description:
-      "Laboratory facilities — laboratory environment and processing areas preview for Hi-Fi Diagnostic. Illustrative and placeholder details.",
-    canonical: canonical("/facilities"),
-    ogImage: "/images/og/facilities.svg",
-  },
-  contact: {
-    title: "Contact — Hi-Fi Diagnostic",
+      "Explore the illustrative laboratory environment and facilities displayed on the Hi-Fi Diagnostic website.",
+    path: "/facilities",
+    image: "/images/og/facilities.svg",
+  }),
+
+  contact: createMeta({
+    title: "Contact Hi-Fi Diagnostic | Enquiries",
     description:
-      "Contact Hi-Fi Diagnostic — contact information, enquiry form and appointment enquiry. Placeholders awaiting laboratory details.",
-    canonical: canonical("/contact"),
-    ogImage: "/images/og/contact.svg",
-  },
+      "View Hi-Fi Diagnostic demo contact information, location details and frontend enquiry form.",
+    path: "/contact",
+    image: "/images/og/contact.svg",
+  }),
 };

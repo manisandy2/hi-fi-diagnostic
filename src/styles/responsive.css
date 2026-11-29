@@ -1,4 +1,3 @@
-
 /* =========================================
    RESPONSIVE DESIGN
    Hi-Fi Diagnostic
@@ -70,6 +69,29 @@
     text-align: center;
   }
 
+  /* Footer */
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand {
+    text-align: center;
+  }
+
+  .footer-brand p {
+    margin-inline: auto;
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
   /* General layouts */
   .hero-grid,
   .home-hero-grid,

@@ -1,12 +1,12 @@
+
 import { useEffect, useRef, useState } from "react";
 import "./scroll-video.css";
 
-// const VIDEO_SRC = "/videos/hi-fi-diagnostic-scroll-01.mp4";
-const VIDEO_SRC = "https://pub-0041017a9f364df0955018fc3ffe74bd.r2.dev/hi-fi-diagnostic-journey-01.mp4";
+const VIDEO_SRC = "/videos/hi-fi-diagnostic-scroll.mp4";
 
 const STAGES = [
   {
-    progress: 0.0,
+    progress: 0,
     title: "Patient Preparation",
     subtitle: "A comfortable beginning to your diagnostic journey.",
   },
@@ -57,7 +57,6 @@ export default function ScrollVideoExperience() {
   const videoRef = useRef(null);
   const progressFillRef = useRef(null);
   const targetTimeRef = useRef(0);
-  const frameRef = useRef(null);
 
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -65,7 +64,8 @@ export default function ScrollVideoExperience() {
   const [videoError, setVideoError] = useState(false);
 
   const activeStage = STAGES.reduce(
-    (active, stage) => (progress >= stage.progress ? stage : active),
+    (active, stage) =>
+      progress >= stage.progress ? stage : active,
     STAGES[0],
   );
 
@@ -78,6 +78,7 @@ export default function ScrollVideoExperience() {
     let disposed = false;
     let rafId = null;
 
+    // Seek to the latest requested scroll position.
     const seekVideo = () => {
       if (
         disposed ||
@@ -90,14 +91,15 @@ export default function ScrollVideoExperience() {
 
       const target = Math.max(
         0,
-        Math.min(video.duration - 0.05, targetTimeRef.current),
+        Math.min(video.duration - 0.04, targetTimeRef.current),
       );
 
-      if (Math.abs(video.currentTime - target) > 0.08) {
+      if (Math.abs(video.currentTime - target) > 0.04) {
         video.currentTime = target;
       }
     };
 
+    // Convert document scroll position into video progress.
     const updateScrollProgress = () => {
       rafId = null;
 
@@ -107,43 +109,53 @@ export default function ScrollVideoExperience() {
       const maxScroll = section.offsetHeight - window.innerHeight;
 
       const nextProgress =
-        maxScroll > 0 ? Math.max(0, Math.min(1, -rect.top / maxScroll)) : 0;
+        maxScroll > 0
+          ? Math.max(0, Math.min(1, -rect.top / maxScroll))
+          : 0;
 
       targetTimeRef.current = Number.isFinite(video.duration)
-        ? nextProgress * Math.max(0, video.duration - 0.05)
+        ? nextProgress * Math.max(0, video.duration - 0.04)
         : 0;
 
       if (progressFillRef.current) {
-        progressFillRef.current.style.width = `${nextProgress * 100}%`;
+        progressFillRef.current.style.width =
+          `${nextProgress * 100}%`;
       }
 
       setProgress(nextProgress);
       seekVideo();
     };
 
+    // Prevent unnecessary animation-frame requests.
     const requestUpdate = () => {
-      if (rafId !== null) return;
+      if (rafId !== null || disposed) return;
 
       rafId = requestAnimationFrame(updateScrollProgress);
-      frameRef.current = rafId;
     };
 
     const handleMetadata = () => {
       if (disposed) return;
 
-      setDuration(video.duration || 0);
+      setDuration(
+        Number.isFinite(video.duration) ? video.duration : 0,
+      );
+
+      requestUpdate();
+    };
+
+    // First decoded frame is available.
+    const handleLoadedData = () => {
+      if (disposed) return;
+
       setVideoReady(true);
       requestUpdate();
     };
 
+    // If scrolling continues during a seek, catch up afterward.
     const handleSeeked = () => {
       if (disposed) return;
 
-      // If another scroll occurred during seeking,
-      // catch up to the latest requested video time.
-      if (Math.abs(video.currentTime - targetTimeRef.current) > 0.08) {
-        seekVideo();
-      }
+      seekVideo();
     };
 
     const handleError = () => {
@@ -158,7 +170,7 @@ export default function ScrollVideoExperience() {
     video.playsInline = true;
 
     video.addEventListener("loadedmetadata", handleMetadata);
-    video.addEventListener("loadeddata", requestUpdate);
+    video.addEventListener("loadeddata", handleLoadedData);
     video.addEventListener("seeked", handleSeeked);
     video.addEventListener("error", handleError);
 
@@ -168,8 +180,13 @@ export default function ScrollVideoExperience() {
 
     window.addEventListener("resize", requestUpdate);
 
+    // Handle cases where video loading started before this effect.
     if (video.readyState >= 1) {
       handleMetadata();
+    }
+
+    if (video.readyState >= 2) {
+      handleLoadedData();
     }
 
     requestUpdate();
@@ -178,7 +195,7 @@ export default function ScrollVideoExperience() {
       disposed = true;
 
       video.removeEventListener("loadedmetadata", handleMetadata);
-      video.removeEventListener("loadeddata", requestUpdate);
+      video.removeEventListener("loadeddata", handleLoadedData);
       video.removeEventListener("seeked", handleSeeked);
       video.removeEventListener("error", handleError);
 
@@ -188,7 +205,6 @@ export default function ScrollVideoExperience() {
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;
-        frameRef.current = null;
       }
     };
   }, []);
@@ -214,8 +230,13 @@ export default function ScrollVideoExperience() {
         <div className="scroll-video-overlay" />
 
         <header className="scroll-video-header">
-          <span className="scroll-video-brand">HI-FI DIAGNOSTIC</span>
-          <span className="scroll-video-tag">YOUR HEALTH. OUR PRIORITY.</span>
+          <span className="scroll-video-brand">
+            HI-FI DIAGNOSTIC
+          </span>
+
+          <span className="scroll-video-tag">
+            YOUR HEALTH. OUR PRIORITY.
+          </span>
         </header>
 
         <div className="scroll-video-content">
@@ -231,10 +252,15 @@ export default function ScrollVideoExperience() {
             </p>
           )}
 
-          <div className="scroll-video-caption" key={activeStage.title}>
+          <div
+            className="scroll-video-caption"
+            key={activeStage.title}
+          >
             <span className="scroll-video-step">
               PATIENT JOURNEY /{" "}
-              {String(STAGES.indexOf(activeStage) + 1).padStart(2, "0")}
+              {String(
+                STAGES.indexOf(activeStage) + 1,
+              ).padStart(2, "0")}
             </span>
 
             <h2>{activeStage.title}</h2>
@@ -264,8 +290,8 @@ export default function ScrollVideoExperience() {
       </div>
 
       <span className="sr-only">
-        Video duration: {Math.round(duration)} seconds. Scroll to control
-        playback.
+        Video duration: {Math.round(duration)} seconds.
+        Scroll to control playback.
       </span>
     </section>
   );
