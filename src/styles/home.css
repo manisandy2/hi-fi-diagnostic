@@ -584,10 +584,6 @@
   color: rgb(255 255 255 / 85%);
   font-size: var(--font-sm);
 }
-
-.home-cta-actions {
-  margin-top: 12px;
-}
 /* =========================================
    RESPONSIVE — TABLET
 ========================================= */

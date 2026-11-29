@@ -276,8 +276,10 @@ export default function Home() {
                 </div>
 
                 <div className="home-facility-content">
-                  <h3>{facility.title}</h3>
-                  <p>{facility.description}</p>
+                  <div>
+                    <h3>{facility.title}</h3>
+                    <p>{facility.description}</p>
+                  </div>
 
                   <a href="/facilities" aria-label={`View ${facility.title}`}>
                     <ArrowUpRight size={20} />

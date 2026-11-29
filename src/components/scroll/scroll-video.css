@@ -51,8 +51,8 @@
 .scroll-video-header {
   position: absolute;
   top: 38px;
-  left: 6%;
-  right: 6%;
+  left: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
+  right: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -74,9 +74,9 @@
 
 .scroll-video-content {
   position: absolute;
-  left: 8%;
+  left: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
   top: 50%;
-  width: min(520px, 80%);
+  width: min(560px, 80%);
   transform: translateY(-50%);
 }
 
@@ -140,8 +140,9 @@
 
 .scroll-video-scroll-hint {
   position: absolute;
-  right: 6%;
+  right: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
   top: 50%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -213,8 +214,7 @@
     right: 5%;
     bottom: 25px;
   }
-
-
+}
 
 .scroll-video-header,
 .scroll-video-content,
@@ -226,8 +226,8 @@
 /* Improved scroll progress indicator */
 .scroll-video-footer {
   z-index: 10;
-  left: 6%;
-  right: 6%;
+  left: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
+  right: max(6%, calc((100% - var(--container-width, 1200px)) / 2));
   bottom: 35px;
 }
 
