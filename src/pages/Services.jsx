@@ -3,39 +3,100 @@ import { PAGE_META } from "../data/pageMeta";
 
 const meta = PAGE_META.services;
 import "../styles/services.css";
-const placeholderCategories = [
+
+const diagnosticCategories = [
   {
     id: 1,
-    title: "Category 1 (placeholder)",
-    image: "/images/services/category-1.jpg",
+    title: "Hematology",
+    description:
+      "Blood testing services including CBC with ESR, blood grouping and smear study.",
+    image: "/images/services/categories/hematology.png",
   },
   {
     id: 2,
-    title: "Category 2 (placeholder)",
-    image: "/images/services/category-2.jpg",
+    title: "Liver Profile",
+    description: "Laboratory testing for liver function assessment.",
+    image: "/images/services/categories/liver-profile.png",
   },
   {
     id: 3,
-    title: "Category 3 (placeholder)",
-    image: "/images/services/category-3.jpg",
+    title: "Lipid Profile",
+    description:
+      "Lipid profile testing for cholesterol and related blood parameters.",
+    image: "/images/services/categories/lipid-profile.png",
   },
   {
     id: 4,
-    title: "Category 4 (placeholder)",
-    image: "/images/services/category-4.jpg",
-  },
-];
-
-const placeholderServices = [
-  {
-    id: 1,
-    title: "Service 1 (placeholder)",
-    image: "/images/services/category-3.jpg",
+    title: "Thyroid Profile",
+    description:
+      "Thyroid testing including T3, T4, TSH and free thyroid profiles.",
+    image: "/images/services/categories/thyroid-profile.png",
   },
   {
-    id: 2,
-    title: "Service 2 (placeholder)",
-    image: "/images/services/category-3.jpg",
+    id: 5,
+    title: "Diabetes / Sugar Tests",
+    description:
+      "Blood glucose testing including fasting, random, post-meal sugar and HbA1c.",
+    image: "/images/services/categories/diabetes.png",
+  },
+  {
+    id: 6,
+    title: "Renal / Kidney Profile",
+    description:
+      "Kidney profile testing including urea, creatinine and uric acid.",
+    image: "/images/services/categories/kidney-profile.png",
+  },
+  {
+    id: 7,
+    title: "Electrolytes & Minerals",
+    description:
+      "Testing for electrolytes and minerals including calcium and phosphorus.",
+    image: "/images/services/categories/electrolytes.png",
+  },
+  {
+    id: 8,
+    title: "Urine Tests",
+    description: "Urine routine examination and urine culture testing.",
+    image: "/images/services/categories/urine-tests.png",
+  },
+  {
+    id: 9,
+    title: "Infection & Serology",
+    description:
+      "Listed infection and serology tests including HIV, HCV, HBsAg and VDRL.",
+    image: "/images/services/categories/serology.png",
+  },
+  {
+    id: 10,
+    title: "Autoimmune / Arthritis",
+    description: "Listed testing including RA Factor, ANA and CRP.",
+    image: "/images/services/categories/autoimmune.png",
+  },
+  {
+    id: 11,
+    title: "Allergy Profile",
+    description: "Total IgE testing listed in the laboratory test catalogue.",
+    image: "/images/services/categories/allergy.png",
+  },
+  {
+    id: 12,
+    title: "Iron & Nutrition Profile",
+    description: "Iron, TIBC, iron profile, Vitamin D and Vitamin B12 testing.",
+    image: "/images/services/categories/nutrition.png",
+  },
+  {
+    id: 13,
+    title: "Hormone & Special Markers",
+    description:
+      "Listed hormone and special marker tests including Beta HCG, FSH, LH and PSA.",
+    image: "/images/services/categories/hormones.png",
+  },
+  {
+    id: 14,
+    title: "Fever Profile",
+    description:
+      "Listed fever-related tests including dengue, Widal and malaria testing.",
+    image: "/images/services/categories/fever-profile.png",
   },
 ];
 
@@ -53,13 +114,19 @@ export default function Services() {
       <section className="hero services-hero" id="services-hero">
         <div className="container hero-grid">
           <div className="hero-content">
-            <span className="hero-eyebrow">Our Services</span>
-            <h1>Diagnostic Laboratory Services</h1>
+            <span className="hero-eyebrow">OUR SERVICES</span>
+
+            <h1>
+              Reliable Diagnostic
+              <span> Laboratory Services</span>
+            </h1>
+
             <p className="hero-subtitle">
-              Explore our diagnostic testing information and laboratory
-              services. Contact our team for confirmed test availability and
+              Explore diagnostic testing services at Hi-Fi Diagnostic Centre.
+              Contact our team for test availability and preparation
               requirements.
             </p>
+
             <a href="/contact" className="btn btn-primary">
               Enquire Now
             </a>
@@ -67,8 +134,8 @@ export default function Services() {
 
           <div className="hero-image">
             <img
-              src="/images/services/services-hero.jpg"
-              alt="Modern diagnostic laboratory"
+              src="/images/services/services-hero.png"
+              alt="Modern Hi-Fi Diagnostic Centre laboratory with microscope, blood sample tubes and automated diagnostic equipment"
               fetchPriority="high"
             />
           </div>
@@ -79,19 +146,17 @@ export default function Services() {
       <section className="section service-categories" id="service-categories">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">
-              Diagnostic Testing Categories
-            </span>
-            <h2>Explore Our Testing Categories</h2>
+            <span className="section-eyebrow">OUR TESTING CATEGORIES</span>
+            <h2>Comprehensive Diagnostic Testing</h2>
             <p className="section-subtitle">
-              Explore our laboratory testing categories. Specific offerings are
-              subject to laboratory confirmation.
+              Explore our laboratory testing categories, covering blood tests,
+              thyroid profiles, diabetes screening, infection testing and more.
             </p>
           </div>
 
           <div className="service-category-grid">
-            {placeholderCategories.map((category) => (
-              <article key={category.id} className="service-placeholder-card">
+            {diagnosticCategories.map((category) => (
+              <article key={category.id} className="service-category-card">
                 <div className="service-card-image">
                   <img
                     src={category.image}
@@ -101,54 +166,10 @@ export default function Services() {
                 </div>
 
                 <div className="service-card-content">
-                  <span className="service-placeholder-card-label">
-                    Diagnostic Category
-                  </span>
                   <h3>{category.title}</h3>
-                  <p>
-                    Contact our team for confirmed testing information and
-                    availability.
-                  </p>
+                  <p>{category.description}</p>
                   <a href="/contact" className="service-card-link">
                     Enquire Now →
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Individual Services */}
-      <section className="section service-cards" id="service-cards">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">Our Services</span>
-            <h2>Individual Diagnostic Services</h2>
-            <p className="section-subtitle">
-              Learn more about our laboratory services. Individual service
-              details will be published after laboratory confirmation.
-            </p>
-          </div>
-
-          <div className="service-category-grid">
-            {placeholderServices.map((service) => (
-              <article key={service.id} className="service-placeholder-card">
-                <div className="service-card-image">
-                  <img src={service.image} alt={service.title} loading="lazy" />
-                </div>
-
-                <div className="service-card-content">
-                  <span className="service-placeholder-card-label">
-                    Laboratory Service
-                  </span>
-                  <h3>{service.title}</h3>
-                  <p>
-                    Contact our laboratory team for service information and
-                    availability.
-                  </p>
-                  <a href="/contact" className="service-card-link">
-                    Learn More →
                   </a>
                 </div>
               </article>
@@ -210,8 +231,8 @@ export default function Services() {
 
             <div className="sample-collection-visual">
               <img
-                src="/images/services/sample-collection.jpg"
-                alt="Healthcare professional collecting a blood sample"
+                src="images/services/sample-collection.png"
+                alt="Laboratory sample collection equipment and blood sample tubes"
                 loading="lazy"
               />
 
@@ -235,24 +256,6 @@ export default function Services() {
           </p>
           <a className="btn btn-primary" href="/contact">
             Request an Enquiry
-          </a>
-        </div>
-      </section>
-
-      {/* 6. Contact */}
-      <section className="contact-section" id="services-contact">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">Get in Touch</span>
-            <h2>We're Here to Help</h2>
-            <p className="section-subtitle">
-              Reach out to our team for further information about diagnostic
-              services.
-            </p>
-          </div>
-
-          <a className="btn btn-primary" href="/contact">
-            Contact Us
           </a>
         </div>
       </section>
