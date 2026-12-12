@@ -9,12 +9,14 @@ import {
   Activity,
   ClipboardCheck,
   CheckCircle2,
+  Phone,
 } from "lucide-react";
 
 import { PAGE_META } from "../data/pageMeta";
 import ScrollVideoExperience from "../components/scroll/ScrollVideoExperience";
 import SEO from "../components/SEO";
 import "../styles/home.css";
+import { BUSINESS_INFO } from "../data/businessInfo";
 
 const meta = PAGE_META.home;
 
@@ -25,6 +27,7 @@ const services = [
     title: "Blood Testing",
     description:
       "Laboratory testing services with careful sample handling and professional processing.",
+    image: "/images/services/Diagnostic Testing.png",
     link: "/services",
   },
   {
@@ -33,6 +36,7 @@ const services = [
     title: "Clinical Pathology",
     description:
       "Diagnostic laboratory processes supported by modern facilities and equipment.",
+    image: "/images/services/Clinical Diagnostics.png",
     link: "/services",
   },
   {
@@ -41,6 +45,7 @@ const services = [
     title: "Diagnostic Services",
     description:
       "Explore our diagnostic services and available testing options.",
+    image: "/images/services/Diagnostic Services.png",
     link: "/services",
   },
 ];
@@ -70,7 +75,6 @@ const features = [
     description: "Convenient communication and enquiry options for patients.",
   },
 ];
-
 
 export default function Home() {
   return (
@@ -116,7 +120,7 @@ export default function Home() {
             <div className="home-intro-visual">
               <div className="home-intro-image">
                 <img
-                  src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1100&q=85"
+                  src="/images/about/quality.png"
                   alt="Medical professional working in a diagnostic environment"
                   loading="lazy"
                 />
@@ -158,6 +162,15 @@ export default function Home() {
 
               return (
                 <article className="home-service-card" key={service.number}>
+                  {/* Service Image */}
+                  <div className="home-service-image">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                    />
+                  </div>
+
                   <div className="home-service-top">
                     <span>{service.number}</span>
                     <div className="home-service-icon">
@@ -166,7 +179,6 @@ export default function Home() {
                   </div>
 
                   <h3>{service.title}</h3>
-
                   <p>{service.description}</p>
 
                   <a
@@ -267,6 +279,41 @@ export default function Home() {
       >
         <ArrowUp size={22} />
       </button>
+
+      {/* Contact Phone Section
+      // <section className="home-phone-contact">
+      //   <div className="container home-phone-content">
+      //     <div className="home-phone-icon">
+      //       <Phone size={30} />
+      //     </div>
+
+      //     <div className="home-phone-text">
+      //       <span>NEED ASSISTANCE?</span>
+      //       <h2>Talk to Our Team</h2>
+      //       <p>
+      //         Have questions about our diagnostic services? Contact our team for
+      //         assistance and enquiries.
+      //       </p>
+      //     </div>
+
+      //     <div className="home-phone-actions">
+      //       {BUSINESS_INFO.phone.verified && BUSINESS_INFO.phone.value && (
+      //         <a href={`tel:${BUSINESS_INFO.phone.dialValue}`}>
+      //           <Phone size={18} />
+      //           <span>{BUSINESS_INFO.phone.value}</span>
+      //         </a>
+      //       )}
+
+      //       {BUSINESS_INFO.secondaryPhone.verified &&
+      //         BUSINESS_INFO.secondaryPhone.value && (
+      //           <a href={`tel:${BUSINESS_INFO.secondaryPhone.dialValue}`}>
+      //             <Phone size={18} />
+      //             <span>{BUSINESS_INFO.secondaryPhone.value}</span>
+      //           </a>
+      //         )}
+      //     </div>
+      //   </div>
+      // </section> */}
     </main>
   );
 }
