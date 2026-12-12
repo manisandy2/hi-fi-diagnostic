@@ -130,7 +130,7 @@ export default function Contact() {
             ))}
           </div>
 
-          {whatsappItems.length > 0 && (
+          {/* {whatsappItems.length > 0 && (
             <div className="contact-whatsapp">
               {whatsappItems.map((phone, index) => (
                 <a
@@ -146,7 +146,7 @@ export default function Contact() {
                 </a>
               ))}
             </div>
-          )}
+          )} */}
         </div>
       </section>
 
