@@ -1,3 +1,4 @@
+
 import { NavLink } from "react-router-dom";
 import { mainNavigation } from "../../data/navigation";
 
@@ -5,8 +6,11 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container header-container">
-        <NavLink to="/" className="site-logo">
-          Hi-Fi Diagnostic
+        <NavLink to="/" className="site-logo" aria-label="Hi-Fi Diagnostic Centre home">
+          <img
+            src="/images/logo/hifi-logo-transparent.png"
+            alt="Hi-Fi Diagnostic Centre"
+          />
         </NavLink>
 
         <nav className="main-navigation" aria-label="Main navigation">

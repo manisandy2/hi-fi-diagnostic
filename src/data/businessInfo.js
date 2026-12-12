@@ -1,55 +1,88 @@
-
 /**
- * Hi-Fi Diagnostic — Business Configuration
- *
- * Values are loaded from the root .env file.
- * All VITE_ variables are publicly exposed in the browser.
+ * Hi-Fi Diagnostic Centre
+ * Centralized Environment-Driven Business Configuration
  */
 
 const env = import.meta.env;
 
-const isDemo = env.VITE_SITE_DEMO === "true";
+const getBoolean = (value) => value === "true";
+
+const normalizePhone = (value = "") => value.trim().replace(/[^\d+]/g, "");
+
+const isDemo = getBoolean(env.VITE_SITE_DEMO);
 
 const siteUrl = (
   env.VITE_SITE_URL || "https://hi-fi-diagnostic.example"
 ).replace(/\/+$/, "");
 
-export const BUSINESS_INFO = {
-  companyName: env.VITE_SITE_NAME || "Hi-Fi Diagnostic",
+const primaryPhone = env.VITE_BUSINESS_PHONE || "";
+const secondaryPhone = env.VITE_BUSINESS_PHONE_SECOND || "";
+const businessEmail = env.VITE_BUSINESS_EMAIL || "";
 
-  businessCategory:
-    env.VITE_BUSINESS_CATEGORY ||
-    "Blood Testing and Pathology Laboratory",
+const addressVerified = getBoolean(env.VITE_BUSINESS_ADDRESS_VERIFIED);
+
+const phoneVerified = getBoolean(env.VITE_BUSINESS_PHONE_VERIFIED);
+
+const secondaryPhoneVerified = getBoolean(
+  env.VITE_BUSINESS_PHONE_SECOND_VERIFIED,
+);
+
+const createWhatsAppUrl = (phone) => {
+  const number = normalizePhone(phone).replace(/\D/g, "");
+  return number ? `https://wa.me/${number}` : "";
+};
+
+const emailVerified = getBoolean(env.VITE_BUSINESS_EMAIL_VERIFIED);
+
+const hoursVerified = getBoolean(env.VITE_BUSINESS_HOURS_VERIFIED);
+
+const contactVerified =
+  getBoolean(env.VITE_BUSINESS_CONTACT_VERIFIED) &&
+  addressVerified &&
+  phoneVerified &&
+  emailVerified;
+
+export const BUSINESS_INFO = {
+  companyName: env.VITE_SITE_NAME || "",
+
+  businessCategory: env.VITE_BUSINESS_CATEGORY || "",
 
   isDemo,
 
   address: {
     label: "Laboratory Address",
-    value:
-      env.VITE_BUSINESS_ADDRESS ||
-      "Address awaiting confirmation",
-    verified: false,
+    value: env.VITE_BUSINESS_ADDRESS || "",
+    verified: addressVerified,
     mapUrl: env.VITE_GOOGLE_MAPS_EMBED_URL || "",
   },
 
   phone: {
     label: "Phone Number",
-    value: env.VITE_BUSINESS_PHONE || "Phone number awaiting confirmation",
-    verified: false,
-    dialValue: "",
+    value: primaryPhone,
+    verified: phoneVerified,
+    dialValue: normalizePhone(primaryPhone),
+    whatsappUrl: createWhatsAppUrl(primaryPhone),
+  },
+
+  secondaryPhone: {
+    label: "Alternative Phone Number",
+    value: secondaryPhone,
+    verified: secondaryPhoneVerified,
+    dialValue: normalizePhone(secondaryPhone),
+    whatsappUrl: createWhatsAppUrl(secondaryPhone),
   },
 
   email: {
     label: "Email Address",
-    value: env.VITE_BUSINESS_EMAIL || "Email awaiting confirmation",
-    verified: false,
-    mailto: "",
+    value: businessEmail,
+    verified: emailVerified,
+    mailto: businessEmail.trim(),
   },
 
   hours: {
     label: "Working Hours",
-    value: env.VITE_BUSINESS_HOURS || "Working hours awaiting confirmation",
-    verified: false,
+    value: env.VITE_BUSINESS_HOURS || "",
+    verified: hoursVerified,
   },
 
   canonical: {
@@ -57,11 +90,11 @@ export const BUSINESS_INFO = {
     value: `${siteUrl}/`,
   },
 
-  contactNote: isDemo
-    ? "DEMO WEBSITE: All contact details and laboratory information are fictional. Enquiry and appointment forms are frontend demonstrations and do not send or store submissions."
-    : "Please contact the laboratory using its verified contact information.",
+  // contactNote: isDemo
+  //   ? "DEMO WEBSITE: Enquiry and appointment forms are frontend demonstrations and do not send or store submissions."
+  //   : "Please contact the laboratory using the available contact information.",
 
-  isContactInformationVerified: false,
+  isContactInformationVerified: contactVerified,
 };
 
 export default BUSINESS_INFO;

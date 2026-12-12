@@ -38,13 +38,15 @@ export const PAGE_META = {
     image: "/images/og/home.svg",
   }),
 
+  
   about: createMeta({
-    title: "About Us | Hi-Fi Diagnostic",
+    title: "About Hi-Fi Diagnostic Centre | Ambattur, Chennai",
     description:
-      "Learn about Hi-Fi Diagnostic, its mission, vision, values and approach to diagnostic laboratory services.",
+      "Learn about Hi-Fi Diagnostic Centre in Ambattur, Chennai, including our mission, vision, values and approach to diagnostic laboratory services.",
     path: "/about",
     image: "/images/og/about.svg",
   }),
+
 
   services: createMeta({
     title: "Diagnostic Services | Hi-Fi Diagnostic",
