@@ -1,0 +1,923 @@
+
+/* =========================================
+   HI-FI DIAGNOSTIC
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.about-page img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   1. ABOUT HERO
+========================================= */
+
+.about-page .about-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(55px, 7vw, 90px);
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(45, 145, 218, 0.13),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f4f9ff 0%, #ffffff 65%, #edf6ff 100%);
+}
+
+.about-page .about-hero .hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(35px, 6vw, 80px);
+}
+
+.about-page .hero-content {
+  max-width: 620px;
+}
+
+.about-page .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #0756a4;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-eyebrow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1595d3;
+  box-shadow: 0 0 0 5px rgba(21, 149, 211, 0.12);
+}
+
+.about-page .hero-content h1 {
+  margin-bottom: 22px;
+  color: #073b78;
+  font-size: clamp(2.7rem, 5vw, 4.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.about-page .hero-content h1 span {
+  display: block;
+  color: #0878bd;
+}
+
+.about-page .hero-subtitle {
+  max-width: 540px;
+  margin-bottom: 30px;
+  color: #526579;
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.about-page .hero-content .btn {
+  min-height: 50px;
+}
+
+.about-hero-visual {
+  position: relative;
+  min-width: 0;
+}
+
+.about-hero-image {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  height: clamp(350px, 38vw, 490px);
+  background: #dcecf8;
+  border: 8px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 24px 65px rgba(7, 59, 120, 0.14);
+}
+
+.about-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.about-hero-image:hover img {
+  transform: scale(1.035);
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 75px 28px 26px;
+  color: #ffffff;
+  background: linear-gradient(
+    to top,
+    rgba(4, 36, 75, 0.9),
+    rgba(4, 36, 75, 0.35),
+    transparent
+  );
+}
+
+.about-image-overlay span {
+  color: #b9e3ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.about-image-overlay strong {
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.3;
+}
+
+/* =========================================
+   SHARED ABOUT SECTION STYLES
+========================================= */
+
+.about-page .section {
+  padding-block: clamp(55px, 6vw, 78px);
+}
+
+.about-page .section-head {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.about-page .section-eyebrow {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #0878bd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.about-page .section-head h2 {
+  margin-bottom: 15px;
+  color: #073b78;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+  line-height: 1.2;
+}
+
+.about-page .section-head p {
+  max-width: 620px;
+  margin-inline: auto;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   2. LABORATORY INTRODUCTION
+========================================= */
+
+.laboratory-introduction {
+  background: #ffffff;
+}
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 85px);
+}
+
+.about-intro-image {
+  overflow: hidden;
+  height: 420px;
+  background: #eaf3fb;
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(7, 59, 120, 0.1);
+}
+
+.about-intro-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.about-intro-image:hover img {
+  transform: scale(1.04);
+}
+
+.about-intro-content {
+  max-width: 570px;
+}
+
+.about-intro-content h2 {
+  margin-bottom: 22px;
+  color: #073b78;
+  font-size: clamp(1.9rem, 3vw, 2.65rem);
+  line-height: 1.2;
+}
+
+.about-intro-content p {
+  margin-bottom: 17px;
+  color: #526579;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.about-intro-content .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #0878bd;
+  font-weight: 700;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.about-intro-content .text-link:hover {
+  gap: 13px;
+  color: #073b78;
+}
+
+/* =========================================
+   3. MISSION AND VISION
+========================================= */
+
+.mission-vision {
+  background: #f4f8fd;
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.purpose-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 42px);
+  background: #ffffff;
+  border: 1px solid #e0ebf5;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(7, 59, 120, 0.055);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.purpose-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #0756a4, #20a2d8);
+}
+
+.purpose-card:hover {
+  transform: translateY(-5px);
+  border-color: #b9d8f1;
+  box-shadow: 0 18px 42px rgba(7, 59, 120, 0.1);
+}
+
+.purpose-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
+  color: #0756a4;
+  background: #eaf4ff;
+  border-radius: 16px;
+  font-size: 2rem;
+}
+
+.purpose-card h3 {
+  margin-bottom: 14px;
+  color: #073b78;
+  font-size: 1.35rem;
+}
+
+.purpose-card p {
+  color: #64748b;
+  line-height: 1.85;
+}
+
+/* =========================================
+   4. OUR VALUES
+========================================= */
+
+.values-section {
+  background: #ffffff;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.value-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2eaf3;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(7, 59, 120, 0.055);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  border-color: #b9d8f1;
+  box-shadow: 0 18px 38px rgba(7, 59, 120, 0.11);
+}
+
+.value-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 215px;
+  background: #eaf3fb;
+}
+
+.value-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.value-card:hover .value-image-wrapper img {
+  transform: scale(1.06);
+}
+
+.value-number {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: #0756a4;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.value-card-content {
+  padding: 23px 21px;
+}
+
+.value-card-content h3 {
+  margin-bottom: 12px;
+  color: #073b78;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.value-card-content p {
+  min-height: 100px;
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.value-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  color: #0878bd;
+  border-top: 1px solid #e8eef5;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   5. QUALITY COMMITMENT
+========================================= */
+
+.quality-commitment {
+  background: #f4f8fd;
+}
+
+.quality-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(35px, 5vw, 65px);
+}
+
+.quality-content {
+  min-width: 0;
+}
+
+.quality-content h2 {
+  margin-bottom: 18px;
+  color: #073b78;
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  line-height: 1.25;
+}
+
+.quality-content > p {
+  margin-bottom: 25px;
+  color: #64748b;
+  line-height: 1.85;
+}
+
+.quality-image {
+  overflow: hidden;
+  height: 290px;
+  background: #e5f0f9;
+  border-radius: 18px;
+}
+
+.quality-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.quality-image:hover img {
+  transform: scale(1.04);
+}
+
+.quality-card {
+  min-width: 0;
+  padding: clamp(26px, 4vw, 38px);
+  background: #ffffff;
+  border: 1px solid #e0ebf5;
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(7, 59, 120, 0.075);
+}
+
+.quality-card h3 {
+  margin-bottom: 25px;
+  color: #073b78;
+  font-size: 1.45rem;
+}
+
+.quality-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.quality-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  color: #526579;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.quality-check {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  color: #0878bd;
+  background: #eaf5ff;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.quality-detail-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* =========================================
+   6. LABORATORY APPROACH
+========================================= */
+
+.laboratory-approach {
+  background: #ffffff;
+}
+
+.approach-feature-image {
+  overflow: hidden;
+  height: 330px;
+  margin-bottom: 32px;
+  background: #eaf3fb;
+  border-radius: 20px;
+}
+
+.approach-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.approach-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2eaf3;
+  border-radius: 17px;
+  box-shadow: 0 8px 25px rgba(7, 59, 120, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.approach-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 32px rgba(7, 59, 120, 0.1);
+}
+
+.approach-card-image {
+  overflow: hidden;
+  height: 175px;
+  background: #eaf3fb;
+}
+
+.approach-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.approach-card:hover .approach-card-image img {
+  transform: scale(1.05);
+}
+
+.approach-card-content {
+  position: relative;
+  padding: 25px 20px 22px;
+}
+
+.approach-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  color: #0756a4;
+  background: #eaf4ff;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.approach-card-content h3 {
+  margin-bottom: 11px;
+  color: #073b78;
+  font-size: 1.08rem;
+}
+
+.approach-card-content p {
+  color: #64748b;
+  font-size: 0.91rem;
+  line-height: 1.75;
+}
+
+.page-note {
+  margin-top: 24px;
+  padding: 15px 18px;
+  color: #64748b;
+  background: #f4f8fd;
+  border-left: 3px solid #1687c5;
+  border-radius: 5px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   7. CONTACT CTA
+========================================= */
+
+.about-contact-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(55px, 7vw, 85px) 20px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(
+    120deg,
+    #073b78 0%,
+    #0756a4 55%,
+    #087cbd 100%
+  );
+}
+
+.about-contact-cta::before,
+.about-contact-cta::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-contact-cta::before {
+  top: -160px;
+  left: -70px;
+}
+
+.about-contact-cta::after {
+  right: -80px;
+  bottom: -180px;
+}
+
+.about-contact-cta .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-contact-cta .hero-eyebrow {
+  color: #b9e3ff;
+}
+
+.about-contact-cta h2 {
+  max-width: 760px;
+  margin: 12px auto 16px;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.about-contact-cta p {
+  max-width: 570px;
+  margin: 0 auto 27px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+}
+
+.about-contact-cta .btn-primary {
+  color: #0756a4;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.about-contact-cta .btn-primary:hover {
+  color: #073b78;
+  background: #eaf4ff;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .about-page .about-hero .hero-grid {
+    gap: 35px;
+  }
+
+  .about-hero-image {
+    min-height: 350px;
+    height: 380px;
+  }
+
+  .about-intro-grid {
+    gap: 35px;
+  }
+
+  .about-intro-image {
+    height: 350px;
+  }
+
+  .values-grid,
+  .approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .value-card-content p {
+    min-height: auto;
+  }
+
+  .quality-layout {
+    gap: 35px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .about-page .section {
+    padding-block: 52px;
+  }
+
+  .about-page .about-hero {
+    padding-block: 48px;
+  }
+
+  .about-page .about-hero .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-page .hero-content {
+    max-width: 100%;
+  }
+
+  .about-page .hero-content h1 {
+    font-size: clamp(2.35rem, 9vw, 3.2rem);
+  }
+
+  .about-page .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .about-hero-image {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .about-intro-grid,
+  .quality-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-intro-image {
+    height: 300px;
+  }
+
+  .about-intro-content {
+    max-width: 100%;
+  }
+
+  .mission-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .quality-image {
+    height: 250px;
+  }
+
+  .approach-feature-image {
+    height: 260px;
+  }
+
+  .approach-card-image {
+    height: 190px;
+  }
+
+  .about-contact-cta {
+    padding-block: 55px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+  .about-page .section {
+    padding-block: 44px;
+  }
+
+  .about-page .about-hero {
+    padding-block: 40px;
+  }
+
+  .about-page .section-head {
+    margin-bottom: 30px;
+  }
+
+  .about-page .section-head h2 {
+    font-size: 1.85rem;
+  }
+
+  .about-hero-image {
+    height: 260px;
+    min-height: 260px;
+    border-width: 5px;
+    border-radius: 17px;
+  }
+
+  .about-image-overlay {
+    padding: 55px 20px 20px;
+  }
+
+  .about-image-overlay strong {
+    font-size: 1.15rem;
+  }
+
+  .about-intro-image {
+    height: 230px;
+  }
+
+  .mission-vision-grid {
+    gap: 17px;
+  }
+
+  .purpose-card {
+    padding: 25px;
+  }
+
+  .values-grid,
+  .approach-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .value-image-wrapper {
+    height: 220px;
+  }
+
+  .value-card-content {
+    padding: 21px;
+  }
+
+  .value-card-content p {
+    min-height: auto;
+  }
+
+  .quality-card {
+    padding: 24px;
+  }
+
+  .quality-image {
+    height: 210px;
+  }
+
+  .quality-detail-image {
+    height: 150px;
+  }
+
+  .approach-feature-image {
+    height: 210px;
+    margin-bottom: 22px;
+  }
+
+  .approach-card-image {
+    height: 210px;
+  }
+
+  .approach-card-content {
+    padding: 22px;
+  }
+
+  .about-contact-cta h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .about-page img:hover,
+  .about-page .value-card:hover,
+  .about-page .approach-card:hover,
+  .about-page .purpose-card:hover {
+    transform: none;
+  }
+}

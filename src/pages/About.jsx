@@ -1,6 +1,10 @@
 import SEO from "../components/SEO";
 import { PAGE_META } from "../data/pageMeta";
-import { approachSteps, values } from "../data/aboutContent";
+import {
+  approachSteps,
+  approachDisclaimer,
+  values,
+} from "../data/aboutContent";
 
 const meta = PAGE_META.about;
 
@@ -12,11 +16,11 @@ const commitments = [
 ];
 
 const laboratoryImages = {
-  hero: "/images/about/hero.avif",
-  introduction: "/images/about/introduction.avif",
-  quality: "/images/about/quality.avif",
-  microscope: "/images/about/microscope.avif",
-  samples: "/images/about/sample.avif",
+  hero: "/images/about/hero.png",
+  introduction: "/images/about/introduction.png",
+  quality: "/images/about/quality.png",
+  microscope: "/images/about/microscope.png",
+  samples: "/images/about/sample.png",
 };
 
 export default function About() {
@@ -66,14 +70,6 @@ export default function About() {
                 <strong>Professional Laboratory Services</strong>
               </div>
             </div>
-
-            {/* <div className="about-floating-card">
-              <span className="floating-icon">✚</span>
-              <div>
-                <strong>Diagnostic Care</strong>
-                <p>Supporting informed healthcare decisions</p>
-              </div> */}
-            {/* </div> */}
           </div>
         </div>
       </section>
@@ -88,7 +84,7 @@ export default function About() {
             <div className="about-intro-image">
               <img
                 src={laboratoryImages.introduction}
-                alt="Modern laboratory environment"
+                alt="Clinical diagnostic laboratory environment"
                 loading="lazy"
               />
             </div>
@@ -99,19 +95,19 @@ export default function About() {
               <h2>About Hi-Fi Diagnostic</h2>
 
               <p>
-                Hi-Fi Diagnostic is a blood testing and pathology laboratory. We
-                support customers with laboratory services and clear information
-                about our processes.
+                Hi-Fi Diagnostic is a blood testing and pathology laboratory
+                focused on providing professional diagnostic services and
+                supporting informed healthcare decisions.
               </p>
 
               <p>
-                Our focus is on professional service, responsible sample
-                handling, and clear communication throughout the laboratory
-                process.
+                We emphasize responsible sample handling, professional
+                laboratory practices, and clear communication to help customers
+                understand the diagnostic testing process.
               </p>
 
-              <a href="/contact" className="text-link">
-                Learn More About Our Services →
+              <a href="/services" className="text-link">
+                Explore Our Diagnostic Services →
               </a>
             </div>
           </div>
@@ -124,31 +120,40 @@ export default function About() {
           <div className="section-head">
             <span className="section-eyebrow">Our Purpose</span>
 
-            <h2>Mission and Vision</h2>
+            <h2>Our Mission & Vision</h2>
 
-            <p>The principles that guide our laboratory services.</p>
+            <p>
+              Our commitment to professional laboratory practices and
+              responsible diagnostic services.
+            </p>
           </div>
 
           <div className="mission-vision-grid">
             <article className="card card-body purpose-card">
-              <span className="purpose-icon">◎</span>
+              <span className="purpose-icon" aria-hidden="true">
+                ◎
+              </span>
 
               <h3>Our Mission</h3>
 
               <p>
-                To provide reliable laboratory services that support customers
-                through professional processes and clear communication.
+                To deliver professional diagnostic laboratory services through
+                responsible testing practices, careful sample handling, and
+                clear communication that supports informed healthcare decisions.
               </p>
             </article>
 
             <article className="card card-body purpose-card">
-              <span className="purpose-icon">◇</span>
+              <span className="purpose-icon" aria-hidden="true">
+                ◇
+              </span>
 
               <h3>Our Vision</h3>
 
               <p>
-                To be a laboratory of choice through professional service, clear
-                communication and reliable processes.
+                To build lasting trust by consistently focusing on service,
+                responsible laboratory practices, and a positive experience for
+                every customer.
               </p>
             </article>
           </div>
@@ -161,11 +166,11 @@ export default function About() {
           <div className="section-head">
             <span className="section-eyebrow">What Guides Us</span>
 
-            <h2>Our Values</h2>
+            <h2>Our Core Values</h2>
 
             <p>
-              The standards and principles behind our approach to laboratory
-              services.
+              The principles that shape our commitment to professional
+              diagnostic services and customer care.
             </p>
           </div>
 
@@ -178,13 +183,14 @@ export default function About() {
                 <div className="value-image-wrapper">
                   <img src={value.image} alt={value.imageAlt} loading="lazy" />
 
-                  <span className="value-number">
+                  <span className="value-number" aria-hidden="true">
                     {value.number || String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
 
                 <div className="card-body value-card-content">
                   <h3>{value.title}</h3>
+
                   <p>{value.description}</p>
 
                   <span className="value-card-link">
@@ -205,31 +211,34 @@ export default function About() {
             <div className="quality-content">
               <span className="section-eyebrow">Our Commitment</span>
 
-              <h2>A Professional Approach to Laboratory Services</h2>
+              <h2>Committed to Professional Laboratory Practices</h2>
 
               <p>
-                Hi-Fi Diagnostic is committed to reliable laboratory processes
-                and a professional approach to sample handling.
+                At Hi-Fi Diagnostic, we focus on responsible sample handling,
+                professional laboratory practices, and clear communication
+                throughout the diagnostic testing process.
               </p>
 
               <div className="quality-image">
                 <img
                   src={laboratoryImages.quality}
-                  alt="Medical laboratory professional working with diagnostic samples"
+                  alt="Medical laboratory professional handling diagnostic samples"
                   loading="lazy"
                 />
               </div>
             </div>
 
             <div className="quality-card card card-body">
-              <span className="section-eyebrow">Quality Standards</span>
+              <span className="section-eyebrow">Our Service Standards</span>
 
-              <h3>Our Service Principles</h3>
+              <h3>What Guides Our Work</h3>
 
               <ul className="quality-list">
                 {commitments.map((item) => (
                   <li key={item}>
-                    <span className="quality-check">✓</span>
+                    <span className="quality-check" aria-hidden="true">
+                      ✓
+                    </span>
                     {item}
                   </li>
                 ))}
@@ -238,7 +247,7 @@ export default function About() {
               <img
                 className="quality-detail-image"
                 src={laboratoryImages.samples}
-                alt="Organized laboratory sample collection tubes"
+                alt="Diagnostic sample collection tubes arranged in a laboratory"
                 loading="lazy"
               />
             </div>
@@ -252,18 +261,18 @@ export default function About() {
           <div className="section-head">
             <span className="section-eyebrow">Laboratory Approach</span>
 
-            <h2>Understanding the Laboratory Process</h2>
+            <h2>Understanding the Diagnostic Testing Process</h2>
 
             <p>
-              An educational overview of the journey of a collected sample
-              through laboratory processes.
+              Learn about the general stages involved in diagnostic sample
+              collection, handling, and laboratory analysis.
             </p>
           </div>
 
           <div className="approach-feature-image">
             <img
               src={laboratoryImages.microscope}
-              alt="Microscope used in laboratory sample analysis"
+              alt="Microscope used for laboratory sample examination"
               loading="lazy"
             />
           </div>
@@ -276,7 +285,9 @@ export default function About() {
                 </div>
 
                 <div className="approach-card-content">
-                  <span className="approach-number">{step.number}</span>
+                  <span className="approach-number" aria-hidden="true">
+                    {step.number}
+                  </span>
 
                   <h3>{step.title}</h3>
 
@@ -286,24 +297,24 @@ export default function About() {
             ))}
           </div>
 
-          <p className="page-note">
-            This is an illustrative educational overview, not a substitute for
-            laboratory procedures or clinical instructions.
-          </p>
+          <p className="page-note">{approachDisclaimer}</p>
         </div>
       </section>
 
       {/* 7. Contact CTA */}
       <section className="about-contact-cta" id="about-contact-cta">
         <div className="container">
-          <span className="hero-eyebrow">Have Questions?</span>
+          <span className="hero-eyebrow">We're Here to Help</span>
 
-          <h2>Get in Touch with Hi-Fi Diagnostic</h2>
+          <h2>Let's Connect with Hi-Fi Diagnostic</h2>
 
-          <p>Contact our team for information about our laboratory services.</p>
+          <p>
+            Have questions about our diagnostic services? Get in touch with our
+            team for more information.
+          </p>
 
           <a className="btn btn-primary" href="/contact">
-            Contact Us
+            Contact Our Team
           </a>
         </div>
       </section>
