@@ -71,26 +71,6 @@ const features = [
   },
 ];
 
-const facilities = [
-  {
-    title: "Clinical Laboratory",
-    description: "A professional diagnostic laboratory environment.",
-    image:
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Sample Processing",
-    description: "Dedicated areas for careful sample processing.",
-    image:
-      "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    title: "Laboratory Equipment",
-    description: "Modern laboratory equipment and workspaces.",
-    image:
-      "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=85",
-  },
-];
 
 export default function Home() {
   return (
@@ -240,57 +220,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* 05. Facilities */}
-      <section className="home-facilities section" id="facilities-preview">
-        <div className="container">
-          <div className="home-section-heading">
-            <div>
-              <span className="home-eyebrow">OUR ENVIRONMENT</span>
-
-              <h2>Explore Our Facilities</h2>
-
-              <p>
-                Discover the environment and spaces supporting our laboratory
-                processes.
-              </p>
-            </div>
-
-            <a href="/facilities" className="home-outline-link">
-              View Facilities
-              <ArrowUpRight size={17} />
-            </a>
-          </div>
-
-          <div className="home-facility-grid">
-            {facilities.map((facility, index) => (
-              <article className="home-facility-card" key={facility.title}>
-                <div className="home-facility-image">
-                  <img
-                    src={facility.image}
-                    alt={facility.title}
-                    loading="lazy"
-                  />
-
-                  <span>0{index + 1}</span>
-                </div>
-
-                <div className="home-facility-content">
-                  <div>
-                    <h3>{facility.title}</h3>
-                    <p>{facility.description}</p>
-                  </div>
-
-                  <a href="/facilities" aria-label={`View ${facility.title}`}>
-                    <ArrowUpRight size={20} />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 06. Appointment CTA */}
       <section className="home-cta" id="appointment-cta">
         <div className="container">
