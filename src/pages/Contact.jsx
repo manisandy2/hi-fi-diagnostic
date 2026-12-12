@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone,Stethoscope } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
 
 import ContactForm from "../forms/ContactForm";
 import SEO from "../components/SEO";
@@ -8,6 +8,61 @@ import { PAGE_META } from "../data/pageMeta";
 const meta = PAGE_META.contact;
 
 export default function Contact() {
+  const contactItems = [
+    {
+      key: "email",
+      icon: Mail,
+      info: BUSINESS_INFO.email,
+      href: BUSINESS_INFO.email.verified
+        ? `mailto:${BUSINESS_INFO.email.mailto}`
+        : null,
+    },
+    {
+      key: "phone",
+      icon: Phone,
+      info: {
+        label: "Phone Numbers",
+        numbers: [
+          {
+            label: "Phone Number",
+            value: BUSINESS_INFO.phone.value,
+            href: BUSINESS_INFO.phone.verified
+              ? `tel:${BUSINESS_INFO.phone.dialValue}`
+              : null,
+          },
+          {
+            label: "Phone Number",
+            value: BUSINESS_INFO.secondaryPhone.value,
+            href: BUSINESS_INFO.secondaryPhone.verified
+              ? `tel:${BUSINESS_INFO.secondaryPhone.dialValue}`
+              : null,
+          },
+        ].filter((item) => item.value),
+      },
+    },
+    {
+      key: "address",
+      icon: MapPin,
+      info: BUSINESS_INFO.address,
+      href: BUSINESS_INFO.address.verified
+        ? BUSINESS_INFO.address.mapUrl
+        : null,
+    },
+    {
+      key: "hours",
+      icon: Clock,
+      info: BUSINESS_INFO.hours,
+      href: null,
+    },
+  ].filter(({ key, info }) =>
+  key === "phone" ? info.numbers.length > 0 : Boolean(info.value)
+);
+
+  const whatsappItems = [
+    BUSINESS_INFO.phone,
+    BUSINESS_INFO.secondaryPhone,
+  ].filter((phone) => phone.verified && phone.whatsappUrl);
+
   return (
     <main>
       <SEO
@@ -19,79 +74,45 @@ export default function Contact() {
         ogDescription={meta.ogDescription}
       />
 
-      {/* 1. Contact hero */}
-      <section className="contact-hero">
-        <div className="container contact-hero-content">
-          <span className="section-eyebrow">CONTACT</span>
-
-          <div className="contact-hero-layout">
-            <div className="contact-hero-text">
-              <h1>We're here to help you.</h1>
-              <p>
-                Get in touch with our laboratory team for general enquiries and
-                appointment requests.
-              </p>
-            </div>
-
-            <div className="contact-hero-icon" aria-hidden="true">
-              <Stethoscope size={56} strokeWidth={1.5} />
-            </div>
-          </div>
-        </div>
+      <section className="contact-hero contact-hero--image">
+        <img
+          className="contact-hero-image"
+          src="/images/contact/Hi‑Fi Diagnostic Contact Us Banner.png"
+          alt="Contact Hi-Fi Diagnostic for enquiries, test information and support."
+        />
       </section>
 
-      {/* 2. Contact information (placeholders) */}
       <section className="section" id="contact-information">
         <div className="container">
           <div className="section-head">
             <span className="section-eyebrow">Contact Information</span>
             <h2>Contact Information</h2>
             <p className="section-subtitle">
-              Placeholders — contact details to be confirmed with the
-              laboratory.
+              Contact our laboratory team using the details below.
             </p>
           </div>
 
           <div className="contact-info-grid">
-            {[
-              {
-                key: "email",
-                icon: Mail,
-                info: BUSINESS_INFO.email,
-                href: BUSINESS_INFO.email.verified
-                  ? `mailto:${BUSINESS_INFO.email.mailto}`
-                  : null,
-              },
-              {
-                key: "phone",
-                icon: Phone,
-                info: BUSINESS_INFO.phone,
-                href: BUSINESS_INFO.phone.verified
-                  ? `tel:${BUSINESS_INFO.phone.dialValue}`
-                  : null,
-              },
-              {
-                key: "address",
-                icon: MapPin,
-                info: BUSINESS_INFO.address,
-                href: BUSINESS_INFO.address.verified
-                  ? BUSINESS_INFO.address.mapUrl
-                  : null,
-              },
-              {
-                key: "hours",
-                icon: Clock,
-                info: BUSINESS_INFO.hours,
-                href: null,
-              },
-            ].map(({ key, icon: Icon, info, href }) => (
+            {contactItems.map(({ key, icon: Icon, info, href }) => (
               <article className="contact-info-card" key={key}>
-                <Icon size={22} color="#0756a4" aria-hidden />
+                <Icon size={22} color="#0756a4" aria-hidden="true" />
 
                 <div>
                   <h3>{info.label}</h3>
 
-                  {href ? (
+                  {key === "phone" ? (
+                    info.numbers.map((number) => (
+                      <div className="contact-phone-item" key={number.label}>
+                        <span>{number.label}</span>
+
+                        {number.href ? (
+                          <a href={number.href}>{number.value}</a>
+                        ) : (
+                          <p>{number.value}</p>
+                        )}
+                      </div>
+                    ))
+                  ) : href ? (
                     <a
                       href={href}
                       target={key === "address" ? "_blank" : undefined}
@@ -108,71 +129,68 @@ export default function Contact() {
               </article>
             ))}
           </div>
+
+          {whatsappItems.length > 0 && (
+            <div className="contact-whatsapp">
+              {whatsappItems.map((phone, index) => (
+                <a
+                  key={phone.value}
+                  href={phone.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Contact ${phone.label} on WhatsApp`}
+                  className="btn btn-primary"
+                >
+                  <MessageCircle size={18} />
+                  WhatsApp {index === 0 ? "Enquiry" : "Alternative Number"}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 3. Enquiry form (validated) */}
       <section className="section" id="enquiry-form">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">Enquiry</span>
-            <h2>Enquiry Form</h2>
+            <span className="section-eyebrow">Get In Touch</span>
+            <h2>Send Us a Message</h2>
             <p className="section-subtitle">
-              Submit your enquiry — validated form.
+              Submit an enquiry or request an appointment using one form.
             </p>
           </div>
-          <ContactForm variant="general" />
+
+          <ContactForm />
         </div>
       </section>
 
-      {/* 4. Appointment enquiry */}
-      <section className="section" id="appointment-enquiry">
-        <div className="container">
-          <div className="section-head">
-            <span className="section-eyebrow">Appointment enquiry</span>
-            <h2>Request an Appointment</h2>
-            <p className="section-subtitle">
-              Use the appointment enquiry form to request an appointment.
-            </p>
-          </div>
-          <ContactForm variant="appointment" />
-        </div>
-      </section>
-
-      {/* 5. Laboratory Location */}
       <section className="section" id="laboratory-location">
         <div className="container">
           <div className="section-head">
             <span className="section-eyebrow">Our Location</span>
             <h2>Find Our Laboratory</h2>
             <p className="section-subtitle">
-              Find directions and location information for Hi-Fi Diagnostic.
+              Find directions to {BUSINESS_INFO.companyName}.
             </p>
           </div>
 
           <div className="map-placeholder">
-            {(BUSINESS_INFO.address.verified || BUSINESS_INFO.isDemo) &&
-            BUSINESS_INFO.address.mapUrl ? (
+            {BUSINESS_INFO.address.verified && BUSINESS_INFO.address.mapUrl ? (
               <iframe
-                title="Hi-Fi Diagnostic laboratory location"
+                title={`${BUSINESS_INFO.companyName} laboratory location`}
                 src={BUSINESS_INFO.address.mapUrl}
                 width="100%"
                 height="400"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
                 style={{ border: 0 }}
                 allowFullScreen
               />
             ) : (
               <div className="map-placeholder-content">
-                <MapPin size={36} color="#0756a4" aria-hidden />
-
+                <MapPin size={36} color="#0756a4" aria-hidden="true" />
                 <h3>Laboratory Location</h3>
-
-                <p>
-                  Our laboratory address and location map will be available
-                  soon.
-                </p>
+                <p>Location map will be available after verification.</p>
               </div>
             )}
           </div>
