@@ -33,7 +33,7 @@ export const PAGE_META = {
   home: createMeta({
     title: "Hi-Fi Diagnostic | Diagnostic Laboratory Website",
     description:
-      "Explore the Hi-Fi Diagnostic website, including information about the laboratory, diagnostic service categories, facilities and contact options.",
+      "Explore the Hi-Fi Diagnostic website, including information about the laboratory, diagnostic service categories and contact options.",
     path: "/",
     image: "/images/og/home.svg",
   }),
@@ -54,14 +54,6 @@ export const PAGE_META = {
       "Explore the diagnostic service categories presented on the Hi-Fi Diagnostic website and find information about service enquiries.",
     path: "/services",
     image: "/images/og/services.svg",
-  }),
-
-  facilities: createMeta({
-    title: "Laboratory Facilities | Hi-Fi Diagnostic",
-    description:
-      "Explore the illustrative laboratory environment and facilities displayed on the Hi-Fi Diagnostic website.",
-    path: "/facilities",
-    image: "/images/og/facilities.svg",
   }),
 
   contact: createMeta({
