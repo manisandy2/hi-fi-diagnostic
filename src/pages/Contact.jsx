@@ -4,6 +4,8 @@ import ContactForm from "../forms/ContactForm";
 import SEO from "../components/SEO";
 import { BUSINESS_INFO } from "../data/businessInfo";
 import { PAGE_META } from "../data/pageMeta";
+import emailjs from "@emailjs/browser";
+
 
 const meta = PAGE_META.contact;
 
@@ -55,8 +57,8 @@ export default function Contact() {
       href: null,
     },
   ].filter(({ key, info }) =>
-  key === "phone" ? info.numbers.length > 0 : Boolean(info.value)
-);
+    key === "phone" ? info.numbers.length > 0 : Boolean(info.value),
+  );
 
   const whatsappItems = [
     BUSINESS_INFO.phone,
@@ -130,23 +132,35 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* {whatsappItems.length > 0 && (
+          {whatsappItems.length > 0 && (
             <div className="contact-whatsapp">
-              {whatsappItems.map((phone, index) => (
-                <a
-                  key={phone.value}
-                  href={phone.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Contact ${phone.label} on WhatsApp`}
-                  className="btn btn-primary"
-                >
-                  <MessageCircle size={18} />
-                  WhatsApp {index === 0 ? "Enquiry" : "Alternative Number"}
-                </a>
-              ))}
+              <div className="contact-whatsapp-content">
+                <MessageCircle size={28} color="#16a34a" />
+                <div>
+                  <h3>Prefer WhatsApp?</h3>
+                  <p>
+                    Chat directly with our team for test enquiries and
+                    appointment assistance.
+                  </p>
+                </div>
+              </div>
+
+              <div className="contact-whatsapp-actions">
+                {whatsappItems.map((phone, index) => (
+                  <a
+                    key={phone.value}
+                    href={phone.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <MessageCircle size={18} />
+                    {index === 0 ? "Chat on WhatsApp" : "Alternative WhatsApp"}
+                  </a>
+                ))}
+              </div>
             </div>
-          )} */}
+          )}
         </div>
       </section>
 
